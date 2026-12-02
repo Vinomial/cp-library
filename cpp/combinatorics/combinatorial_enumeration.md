@@ -2,8 +2,8 @@
 title: CombinatorialEnumeration
 documentation_of: ./combinatorial_enumeration.hpp
 ---
-
 ## 組み合わせ・順列の全列挙
+
 ```C++
 combinatorial_enumeration_lib
 ```
@@ -14,6 +14,7 @@ combinatorial_enumeration_lib
 - `for_each_combination` / `for_each_permutation`: 1件ずつコールバックに渡す
 
 ### 使い方（返り値で全件を受け取る）
+
 ```C++
 #include "library/cpp/combinatorics/combinatorial_enumeration.hpp"
 
@@ -30,6 +31,7 @@ auto full = combinatorial_enumeration_lib::permutations(a);
 ```
 
 ### 使い方（for_each で1件ずつ処理）
+
 `for_each_*` は「組み合わせ/順列1件ごとの foreach」を行うためのAPI。
 
 ```C++
@@ -46,6 +48,7 @@ combinatorial_enumeration_lib::for_each_combination(
 ```
 
 ### 添字（0..n-1）を直接列挙する例
+
 ```C++
 auto c = combinatorial_enumeration_lib::combinations(5, 3);
 // 0..4 から 3個選ぶ
@@ -55,6 +58,7 @@ auto p = combinatorial_enumeration_lib::permutations(5, 2);
 ```
 
 ### 添字 for_each の実戦例（Typical90 055 の形）
+
 ```C++
 long long ans = 0;
 long long p = /* mod */;
@@ -72,6 +76,7 @@ combinatorial_enumeration_lib::for_each_combination(
 ```
 
 ### for_each_permutation の例
+
 ```C++
 std::vector<char> ch = {'A', 'B', 'C'};
 
@@ -85,16 +90,19 @@ combinatorial_enumeration_lib::for_each_permutation(
 ### 関数一覧
 
 **combinations**
+
 ```C++
 template <class T>
 std::vector<std::vector<T>> combinations(const std::vector<T>& items, int r)
 
 std::vector<std::vector<int>> combinations(int n, int r)
 ```
-`items` から `r` 個選ぶ全組み合わせを返す。  
+
+`items` から `r` 個選ぶ全組み合わせを返す。
 `r < 0` または `r > n` のときは空配列を返す。
 
 **for_each_combination（逐次処理）**
+
 ```C++
 template <class T, class Callback>
 void for_each_combination(const std::vector<T>& items, int r, Callback&& callback)
@@ -102,20 +110,24 @@ void for_each_combination(const std::vector<T>& items, int r, Callback&& callbac
 template <class Callback>
 void for_each_combination(int n, int r, Callback&& callback)
 ```
-各組み合わせを1件ずつ `callback(const std::vector<T>&)` に渡す。  
+
+各組み合わせを1件ずつ `callback(const std::vector<T>&)` に渡す。
 全件を `vector<vector<...>>` に保持しない。
 
 **permutations（長さ指定）**
+
 ```C++
 template <class T>
 std::vector<std::vector<T>> permutations(const std::vector<T>& items, int r)
 
 std::vector<std::vector<int>> permutations(int n, int r)
 ```
-`items` から `r` 個並べる全順列を返す。  
+
+`items` から `r` 個並べる全順列を返す。
 `r < 0` または `r > n` のときは空配列を返す。
 
 **for_each_permutation（逐次処理・長さ指定）**
+
 ```C++
 template <class T, class Callback>
 void for_each_permutation(const std::vector<T>& items, int r, Callback&& callback)
@@ -123,19 +135,23 @@ void for_each_permutation(const std::vector<T>& items, int r, Callback&& callbac
 template <class Callback>
 void for_each_permutation(int n, int r, Callback&& callback)
 ```
-各順列を1件ずつ `callback(const std::vector<T>&)` に渡す。  
+
+各順列を1件ずつ `callback(const std::vector<T>&)` に渡す。
 全件を `vector<vector<...>>` に保持しない。
 
 **permutations（全長）**
+
 ```C++
 template <class T>
 std::vector<std::vector<T>> permutations(const std::vector<T>& items)
 
 std::vector<std::vector<int>> permutations(int n)
 ```
+
 `items.size()`（または `n`）を長さとする全順列を返す。
 
 **for_each_permutation（逐次処理・全長）**
+
 ```C++
 template <class T, class Callback>
 void for_each_permutation(const std::vector<T>& items, Callback&& callback)
@@ -143,14 +159,17 @@ void for_each_permutation(const std::vector<T>& items, Callback&& callback)
 template <class Callback>
 void for_each_permutation(int n, Callback&& callback)
 ```
+
 長さ `items.size()`（または `n`）の順列を1件ずつ処理する。
 
 **count_combinations / count_permutations**
+
 ```C++
 std::size_t count_combinations(int n, int r)
 std::size_t count_permutations(int n, int r)
 ```
-それぞれ件数（`nCr`, `nPr`）を返す。  
+
+それぞれ件数（`nCr`, `nPr`）を返す。
 内部で `reserve` に使っているため、返り値APIの再確保を減らせる。
 
 ### 計算量
@@ -160,7 +179,7 @@ std::size_t count_permutations(int n, int r)
 - `for_each_combination(items, r, callback)`: `O(nCr * r)`
 - `for_each_permutation(items, r, callback)`: `O(nPr * r)`
 
-※ `combinations` / `permutations` は全列挙結果を保持するため、結果サイズぶんのメモリが必要。  
+※ `combinations` / `permutations` は全列挙結果を保持するため、結果サイズぶんのメモリが必要。
 `for_each_*` は1件ずつ処理するため、作業用配列ぶん（`O(r)`）で使える。
 
 ### 注意
@@ -169,4 +188,3 @@ std::size_t count_permutations(int n, int r)
 - `r == 0` のときは空列1つ（`{{}}`）を返す。
 - `for_each_*` の引数ベクタは内部作業バッファが再利用される。コールバック外に保持したい場合は `saved.push_back(v);` のようにコピーする。
 - `for_each_*` は早期終了（break）APIを持たない。途中で打ち切りたい場合は返り値版を使って自前ループで制御する。
-

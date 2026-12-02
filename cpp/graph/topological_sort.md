@@ -1,9 +1,10 @@
+
 ---
 title: TopologicalSort
 documentation_of: ./topological_sort.hpp
 ---
-
 ## Topological Sort
+
 ```C++
 graph_lib::topological_sort(graph)
 ```
@@ -22,6 +23,7 @@ graph_lib::topological_sort(graph)
 現在のテンプレートにある `Graph` と `WeightedGraph` の両方で使える。
 
 ### 使い方
+
 ```C++
 #include "library/cpp/graph/topological_sort.hpp"
 
@@ -38,6 +40,7 @@ bool is_dag = (int)order.size() == graph.n;
 ### 関数一覧
 
 **topological_sort**
+
 ```C++
 template <class Graph>
 std::vector<int> graph_lib::topological_sort(const Graph& graph)
