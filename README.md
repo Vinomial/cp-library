@@ -35,6 +35,17 @@ vendor/  外部ライブラリ（フォークではなくコピー）
 ln -s ../Library library
 ```
 
+## PDF 出力
+
+`cpp/` の自作ライブラリ（各 `.md` のドキュメント + `.hpp` のソース）を、`cpp/README.md` の順で1つの PDF にまとめます。`python/`・`vendor/` の第三者コードは含めません。
+
+```bash
+npm --prefix tools/pdf run setup   # 初回のみ（依存パッケージと Playwright の Chromium を取得）
+npm --prefix tools/pdf run build   # -> library.pdf（中間の library.html も出力）
+```
+
+`cpp/README.md` に未掲載の `.md` や、ドキュメントのない `.hpp` があれば警告を出したうえで末尾に追加します（ドキュメント同期漏れのチェックも兼ねる）。
+
 ## ライセンス
 
 - `cpp/` の自作コードには明示的なライセンスを設定していません（現状はデフォルトで著作権留保）

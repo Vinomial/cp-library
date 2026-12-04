@@ -18,6 +18,7 @@
 - [Eratosthenes Sieve](./math/eratosthenes_sieve.md)
 - [Pollard's Rho Algorithm](./math/pollards_rho.md)
 - [Base Conversion](./math/base_conversion.md)
+- [Matrix](./math/matrix.md)
 
 ## Combinatorics
 

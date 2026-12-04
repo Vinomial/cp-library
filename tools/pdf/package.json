@@ -1,0 +1,16 @@
+{
+  "name": "cp-library-pdf",
+  "private": true,
+  "description": "cpp/ の自作ライブラリ（ドキュメント + ソース）を1つのPDFにまとめる",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npx playwright install chromium",
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "^11.10.0",
+    "katex": "^0.16.11",
+    "markdown-it": "^14.1.0",
+    "playwright": "^1.48.0"
+  }
+}

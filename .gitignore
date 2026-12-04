@@ -3,9 +3,15 @@ a.out
 *.tmp
 *.tmp.err
 
+# PDF export (tools/pdf)
+/tools/pdf/node_modules/
+/library.pdf
+/library.html
+
 # Third-party code kept locally for reference/reuse but not republished here:
 # unofficial copy of github.com/cozysauna/competitive-programming-python,
 # no LICENSE file upstream (all-rights-reserved by default) and no
 # attribution in the copied files. Keep using it locally; replace pieces
 # with our own rewritten implementations under python/ as they're done.
 /python/competitive-programming-python/
+/icpc_library.pdf
