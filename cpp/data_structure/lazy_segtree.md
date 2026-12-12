@@ -229,6 +229,22 @@ seg.set(p, x); // a[p] = x
 seg.get(p);    // a[p]
 ```
 
+### 全要素を見る（デバッグ用）
+
+```cpp
+std::vector<S> v = seg.to_vector();              // a[0..n) をそのまま
+auto sums = seg.to_vector([](S x) { return x.sum; }); // 各要素を射影して取り出す
+```
+
+- 保留中の更新を全部押し下げてから読むので、見える値は `get(i)` を並べたものと同じ。`O(n)`。
+- 内部の遅延を押し下げるため `const` ではない（値は変わらない）。
+- `S` が構造体のときは、射影版で `sum` などを取り出すと `print` にそのまま渡せる。
+
+```cpp
+seg.apply(1, 4, 3);
+print(seg.to_vector([](S x) { return x.sum; })); // 例: 0 3 3 3 0
+```
+
 ### 区間取得
 
 ```cpp
@@ -283,6 +299,7 @@ int l = seg.min_left(r, g);
 
 - 構築: `O(n)`
 - `set` / `get` / `prod` / `apply` / `max_right` / `min_left`: `O(log n)`
+- `to_vector`: `O(n)`
 - `all_prod`: `O(1)`
 
 ## 満たすべき条件

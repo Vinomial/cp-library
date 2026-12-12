@@ -102,6 +102,25 @@ namespace lazy_segtree_lib
             return data_[p];
         }
 
+        // デバッグ用: 全要素 a[0..n) を返す。保留中の遅延作用を全部押し下げてから葉を読む（O(n)）
+        std::vector<S> to_vector()
+        {
+            for (int k = 1; k < size_; ++k)
+                push(k);
+            return std::vector<S>(data_.begin() + size_, data_.begin() + size_ + n_);
+        }
+
+        // デバッグ用: 各要素に proj を適用した配列を返す（例: to_vector([](S x) { return x.sum; })）
+        template <class Proj>
+        auto to_vector(Proj proj) -> std::vector<std::decay_t<decltype(proj(std::declval<S>()))>>
+        {
+            std::vector<std::decay_t<decltype(proj(std::declval<S>()))>> res;
+            res.reserve(n_);
+            for (const S &x : to_vector())
+                res.push_back(proj(x));
+            return res;
+        }
+
         // 半開区間 [l, r) の積を返す
         S prod(int l, int r)
         {
