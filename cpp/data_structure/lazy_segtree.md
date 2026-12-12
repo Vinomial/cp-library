@@ -100,6 +100,17 @@ auto all = seg.prod(0, 5).sum;  // 29
 auto one = seg.get(2).sum;      // 5
 ```
 
+全要素 0 から始めるときも、各要素は「長さ 1 の区間」なので `size = 1` で初期化する。
+
+```cpp
+// OK: 長さ n、全要素 {sum = 0, size = 1}
+lazy_segtree_lib::lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, {0, 1}));
+
+// NG: 全要素が e() = {0, 0} になり、size = 0 なので
+//     mapping の f * size が常に 0 → apply しても値が変わらない
+lazy_segtree_lib::lazy_segtree<S, op, e, F, mapping, composition, id> seg(n);
+```
+
 ## 代入更新の考え方
 
 区間加算より区間代入の方が詰まりやすい。
@@ -152,6 +163,64 @@ lazy_segtree_lib::lazy_segtree<S, op, e, F, mapping, composition, id> seg(const 
 
 - `seg(n)`: 長さ `n`、全要素 `e()` で構築
 - `seg(v)`: 配列 `v` から構築
+
+`seg(n)` を使ってよいのは、`e()` がそのまま各要素の初期値として正しいときだけ（例: 区間代入 + 区間最大値で、初期値が `-INF` でよい場合）。
+`S` に `size` などの「要素ごとに 1 であるべき情報」を持たせた場合は、`e()` の `size = 0` が入ってしまうので `seg(std::vector<S>(n, 初期値))` で構築する。
+
+### 初期値の宣言（パターン別）
+
+`e()` は「空区間」を表す単位元で、「各要素の初期値」ではない。  
+迷ったら常に `std::vector<S>` を作って渡せば安全。
+
+以下は全要素 0 から始める場合（`S`/`F` の定義は [Lazy Segtree Cheatsheet](../../../docs/contest/lazy-segtree-cheatsheet.md) の 1〜6 と同じ）。
+
+```cpp
+using lazy_segtree_lib::lazy_segtree;
+
+// 1. 区間加算 + 区間最小値   (S = long long, e() = INF)
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, 0));
+
+// 2. 区間加算 + 区間最大値   (S = long long, e() = -INF)
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, 0));
+
+// 3. 区間加算 + 区間和       (S = {sum, size}, e() = {0, 0})
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, {0, 1}));
+
+// 4. 区間代入 + 区間最小値   (S = long long, e() = INF)
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, 0));
+
+// 5. 区間代入 + 区間最大値   (S = long long, e() = -INF)
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, 0));
+
+// 6. 区間代入 + 区間和       (S = {sum, size}, e() = {0, 0})
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(std::vector<S>(n, {0, 1}));
+```
+
+`seg(n)` にした場合に何が起きるか:
+
+| パターン | `seg(n)` の各要素 | 結果 |
+| --- | --- | --- |
+| 1. 加算 + 最小値 | `INF` | 加算しても `INF` 付近の値のまま。初期値 0 のつもりなら壊れる |
+| 2. 加算 + 最大値 | `-INF` | 同上（`-INF` 付近の値のまま） |
+| 3. 加算 + 和 | `{0, 0}` | `f * size = 0` で加算が効かない |
+| 4. 代入 + 最小値 | `INF` | 代入済みの区間は正しい。未代入の要素は `INF` 扱い |
+| 5. 代入 + 最大値 | `-INF` | 代入済みの区間は正しい。未代入の要素は `-INF` 扱い |
+| 6. 代入 + 和 | `{0, 0}` | `f.value * size = 0` で代入しても和が 0 のまま |
+
+4・5 は「未代入の場所は存在しない扱いでよい」問題なら `seg(n)` でも動くが、初期値 0 が欲しいなら `vector` を渡す。
+
+初期値が要素ごとに違う場合は、その配列をそのまま渡す。
+
+```cpp
+// 最小値/最大値系: a をそのまま
+std::vector<long long> a = /* 入力 */;
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(a);
+
+// 和系: {値, 1} に詰め替える
+std::vector<S> v(n);
+for (int i = 0; i < n; i++) v[i] = {a[i], 1};
+lazy_segtree<S, op, e, F, mapping, composition, id> seg(v);
+```
 
 ### 一点取得・一点更新
 
@@ -230,6 +299,7 @@ int l = seg.min_left(r, g);
 
 - `composition(f, g)` の順番を逆に書く
 - 区間和なのに `size` を持たない
+- `size` を持たせたのに `seg(n)` で構築し、全要素が `size = 0` になって区間加算が効かない（`seg(std::vector<S>(n, {0, 1}))` で構築する）
 - `e()` を 0 にしてしまい、最小値/最大値で壊す
 - 区間を閉区間 `[l, r]` のつもりで使ってしまう
 - 代入更新なのに `id()` と通常値の区別がつかない設計にする
