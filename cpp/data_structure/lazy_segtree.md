@@ -172,7 +172,7 @@ lazy_segtree_lib::lazy_segtree<S, op, e, F, mapping, composition, id> seg(const 
 `e()` は「空区間」を表す単位元で、「各要素の初期値」ではない。  
 迷ったら常に `std::vector<S>` を作って渡せば安全。
 
-以下は全要素 0 から始める場合（`S`/`F` の定義は [Lazy Segtree Cheatsheet](../../../docs/contest/lazy-segtree-cheatsheet.md) の 1〜6 と同じ）。
+以下は全要素 0 から始める場合（`S`/`F` の定義は [Lazy Segtree Cheatsheet](https://github.com/Vinomial/cp-solutions/blob/main/docs/contest/lazy-segtree-cheatsheet.md) の 1〜6 と同じ）。
 
 ```cpp
 using lazy_segtree_lib::lazy_segtree;
@@ -284,7 +284,7 @@ int l = seg.min_left(r, g);
 
 よく使う定型は次を参照。
 
-- [Lazy Segtree Cheatsheet](../../../docs/contest/lazy-segtree-cheatsheet.md)
+- [Lazy Segtree Cheatsheet](https://github.com/Vinomial/cp-solutions/blob/main/docs/contest/lazy-segtree-cheatsheet.md)
 
 載せているもの:
 
