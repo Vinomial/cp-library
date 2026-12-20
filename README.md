@@ -1,6 +1,6 @@
 # Library
 
-競技プログラミング用の個人ライブラリです。[Competitive-Programming](https://github.com/Binomial58/Competitive-Programming) リポジトリの解答から、シンボリックリンク経由で参照しています。
+競技プログラミング用の個人ライブラリです。解答リポジトリ [cp-solutions](https://github.com/Vinomial/cp-solutions) から、シンボリックリンク経由で参照しています。
 
 ## 構成
 
@@ -28,12 +28,14 @@ vendor/  外部ライブラリ（フォークではなくコピー）
 
 ## 利用方法
 
-解答リポジトリ（Competitive-Programming）からはシンボリックリンク `library -> ../Library` 経由で参照し、必要なコードを解答ファイルへ貼り付けて使います。
+`cp-solutions` と `cp-library` を同じ親ディレクトリに clone し、`cp-solutions` 側にシンボリックリンク `library -> ../cp-library` を張って参照します。必要なコードは解答ファイルへ貼り付けて使います。
 
 ```bash
-# Competitive-Programming リポジトリ側
-ln -s ../Library library
+# cp-solutions リポジトリ側（library は .gitignore 済み）
+ln -s ../cp-library library
 ```
+
+ライブラリの変更は `cp-solutions` ではなく、この `cp-library` リポジトリで commit・push します。
 
 ## PDF 出力
 
